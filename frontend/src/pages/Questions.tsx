@@ -39,19 +39,19 @@ export const Questions: React.FC = () => {
   return (
     <div className="content-page">
       <div className="content-card">
-        <h3>Questions</h3>
+        <h3>Асуултууд</h3>
         <form onSubmit={onCreate} className="form">
           <div className="form-group">
-            <label>Question Text</label>
+            <label>Асуулт текст</label>
             <textarea 
               value={text} 
               onChange={e => setText(e.target.value)} 
-              placeholder="Enter question text..."
+              placeholder="Асуултыг оруулна уу..."
               required
             />
           </div>
           <div className="form-group">
-            <label>Image URL (Optional)</label>
+            <label>Зургийн URL(Сонголтоор)</label>
             <input 
               value={imageUrl} 
               onChange={e => setImageUrl(e.target.value)} 
@@ -59,7 +59,7 @@ export const Questions: React.FC = () => {
               type="url"
             />
           </div>
-          <button type="submit">Create Question</button>
+          <button type="submit">Асуулт  нэмэх</button>
         </form>
 
         <div className="list">
@@ -77,7 +77,7 @@ export const Questions: React.FC = () => {
                       rel="noopener noreferrer"
                       className="question-image-link"
                     >
-                      📷 View Image
+                      📷 Зураг харах
                     </a>
                   )}
                 </li>

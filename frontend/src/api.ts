@@ -58,8 +58,13 @@ export const getQuestions = () =>
   axios.get(`${QUESTION_BASE}/api/questions`, { headers: authHeaders() }).then(r => r.data);
 
 // Evaluations
-export const submitEvaluation = (data: any) =>
-  axios.post(`${EVAL_BASE}/api/evaluation`, data, { headers: authHeaders() }).then(r => r.data);
+export const submitEvaluation = (data: any) => {
+  const headers = {
+    ...authHeaders(),
+    'Content-Type': 'application/json',
+  };
+  return axios.post(`${EVAL_BASE}/api/evaluation`, data, { headers }).then(r => r.data);
+};
 export const getEvaluations = () =>
   axios.get(`${EVAL_BASE}/api/evaluation`, { headers: authHeaders() }).then(r => r.data);
 

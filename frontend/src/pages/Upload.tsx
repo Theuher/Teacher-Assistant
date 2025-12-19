@@ -26,7 +26,7 @@ export const Upload: React.FC = () => {
   return (
     <div className="content-page">
       <div className="content-card">
-        <h3>Upload File</h3>
+        <h3>File оруулах</h3>
         <form onSubmit={onSubmit} className="form">
           <div className="file-upload-area">
             <input 
@@ -39,7 +39,7 @@ export const Upload: React.FC = () => {
             )}
           </div>
           <button type="submit" disabled={!file || uploading}>
-            {uploading ? 'Uploading...' : 'Upload'}
+            {uploading ? 'оруулж байна...' : 'оруулах'}
           </button>
         </form>
         {result && (

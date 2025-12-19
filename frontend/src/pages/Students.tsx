@@ -27,9 +27,8 @@ export const Students: React.FC = () => {
   const onCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    // simple client validation for required fields
     if (!form.firstName || !form.surname || !form.studentCode) {
-      setError('First name, surname and student code are required');
+      setError('Нэр, овог болон сурагчийн код оруулна уу.');
       return;
     }
     try {
@@ -43,7 +42,7 @@ export const Students: React.FC = () => {
   };
 
   const onDelete = async (id: string) => {
-    if (!confirm('Delete student?')) return;
+    if (!confirm('Сурагч устгах?')) return;
     await api.deleteStudent(id);
     load();
   };
@@ -51,35 +50,35 @@ export const Students: React.FC = () => {
   return (
     <div className="content-page">
       <div className="content-card">
-        <h3>Students</h3>
+        <h3>Сурагчид</h3>
         <form onSubmit={onCreate} className="form">
           <div className="form-row">
             <div className="form-group">
-              <input placeholder="Class name" value={form.className} onChange={e => setForm(f => ({ ...f, className: e.target.value }))} />
+              <input placeholder="Анги" value={form.className} onChange={e => setForm(f => ({ ...f, className: e.target.value }))} />
             </div>
             <div className="form-group">
-              <input placeholder="First name *" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} required />
+              <input placeholder="Нэр *" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} required />
             </div>
             <div className="form-group">
-              <input placeholder="Surname *" value={form.surname} onChange={e => setForm(f => ({ ...f, surname: e.target.value }))} required />
+              <input placeholder="Овог *" value={form.surname} onChange={e => setForm(f => ({ ...f, surname: e.target.value }))} required />
             </div>
             <div className="form-group">
-              <input placeholder="Student code *" value={form.studentCode} onChange={e => setForm(f => ({ ...f, studentCode: e.target.value }))} required />
+              <input placeholder="Сурагчийн код*" value={form.studentCode} onChange={e => setForm(f => ({ ...f, studentCode: e.target.value }))} required />
             </div>
             <div className="form-group">
-              <input placeholder="Phone" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} />
+              <input placeholder="Утас" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} />
             </div>
             <div className="form-group">
-              <input placeholder="Student number" value={form.studentNumber} onChange={e => setForm(f => ({ ...f, studentNumber: e.target.value }))} />
+              <input placeholder="Сурагчийн дугаар" value={form.studentNumber} onChange={e => setForm(f => ({ ...f, studentNumber: e.target.value }))} />
             </div>
             <div className="form-group">
-              <input placeholder="Sex" value={form.sex} onChange={e => setForm(f => ({ ...f, sex: e.target.value }))} />
+              <input placeholder="Хүйс" value={form.sex} onChange={e => setForm(f => ({ ...f, sex: e.target.value }))} />
             </div>
             <div className="form-group">
-              <input placeholder="Parents phone" value={form.parentsPhoneNumber} onChange={e => setForm(f => ({ ...f, parentsPhoneNumber: e.target.value }))} />
+              <input placeholder="Эцэг эхийн утасны дугаар" value={form.parentsPhoneNumber} onChange={e => setForm(f => ({ ...f, parentsPhoneNumber: e.target.value }))} />
             </div>
           </div>
-          <button type="submit">Create Student</button>
+          <button type="submit">Сурагч нэмэх</button>
           {error && <div className="error">{error}</div>}
         </form>
 
@@ -94,13 +93,13 @@ export const Students: React.FC = () => {
                     <strong>{s.firstName} {s.surname}</strong> <span className="text-muted">({s.studentCode})</span>
                   </div>
                   <div className="student-actions">
-                    <button className="danger" onClick={() => onDelete(s.id || s._id)}>Delete</button>
+                    <button className="danger" onClick={() => onDelete(s.id || s._id)}>Устгах</button>
                   </div>
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="text-muted text-center mt-3">No students found</div>
+            <div className="text-muted text-center mt-3">Сурагч олдсонгүй</div>
           )}
         </div>
       </div>

@@ -18,6 +18,7 @@ export const Evaluations: React.FC = () => {
   const [students, setStudents] = useState<any[]>([]);
   const [mappings, setMappings] = useState<StudentMapping[]>([]);
   const [result, setResult] = useState<any>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const load = async () => {
     try {
@@ -64,43 +65,82 @@ export const Evaluations: React.FC = () => {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const notebookMappings = mappings.map(m => ({
-      studentId: m.studentId,
-      studentCode: m.studentCode,
-      studentName: m.studentName,
-      notebookImageUrls: m.uploadedUrls || [],
-    }));
-    const payload = {
-      questionText,
-      questionImageUrl,
+    setResult(null);
+    setSubmitting(true);
+
+    if (!questionText.trim()) {
+      setResult({ error: 'Question text is required' });
+      setSubmitting(false);
+      return;
+    }
+
+    const notebookMappings = mappings
+      .filter(m => m.uploadedUrls && m.uploadedUrls.length > 0)
+      .map(m => ({
+        studentId: m.studentId,
+        ...(m.studentCode && { studentCode: m.studentCode }),
+        ...(m.studentName && { studentName: m.studentName }),
+        notebookImageUrls: m.uploadedUrls.filter(url => url && url.trim() !== ''),
+      }));
+
+    if (notebookMappings.length === 0) {
+      setResult({ error: 'Please upload at least one notebook image for at least one student' });
+      setSubmitting(false);
+      return;
+    }
+
+    // Build payload - only include questionImageUrl if it's not empty
+    const payload: any = {
+      questionText: questionText.trim(),
       notebookMappings,
     };
+
+    if (questionImageUrl.trim()) {
+      payload.questionImageUrl = questionImageUrl.trim();
+    }
+
     try {
+      console.log('Submitting evaluation with payload:', JSON.stringify(payload, null, 2));
       const res = await api.submitEvaluation(payload);
       setResult(res);
-    } catch (err) {
-      console.error(err);
-      setResult({ error: 'Submit failed' });
+      // Reset form on success
+      setQuestionText('');
+      setQuestionImageUrl('');
+    } catch (err: any) {
+      console.error('Evaluation submission error:', err);
+      console.error('Error response:', err?.response?.data);
+      const errorMessage = err?.response?.data?.message || 
+                          err?.response?.data?.error || 
+                          err?.response?.data?.errors?.join?.('; ') ||
+                          err?.message || 
+                          'Submit failed. Please check the console for details.';
+      setResult({ 
+        error: errorMessage,
+        details: err?.response?.data,
+        status: err?.response?.status,
+      });
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
     <div className="content-page">
       <div className="content-card">
-        <h3>Evaluations</h3>
+        <h3>Үнэлгээ</h3>
         <form onSubmit={onSubmit} className="form">
           <div className="form-group">
-            <label>Question Text</label>
+            <label>Асуулт</label>
             <input 
               value={questionText} 
               onChange={e => setQuestionText(e.target.value)}
-              placeholder="Enter question text..."
+              placeholder="Асуулт оруулна уу..."
               required
             />
           </div>
           <div className="form-group">
-            <label>Question Image URL (Optional)</label>
-            <input 
+            <label>Асуултын зургийн URL (Сонголтоор)</label>
+            <input
               value={questionImageUrl} 
               onChange={e => setQuestionImageUrl(e.target.value)}
               placeholder="https://example.com/image.jpg"
@@ -109,7 +149,7 @@ export const Evaluations: React.FC = () => {
           </div>
 
           <div>
-            <h4>Upload notebook images per student</h4>
+            <h4>Сурагчийн дэвтрийн зургийг оруулах</h4>
             {mappings.map(m => (
               <div key={m.studentId} className="evaluation-student">
                 <div className="evaluation-student-header">
@@ -144,7 +184,7 @@ export const Evaluations: React.FC = () => {
                             className="evaluation-image-remove secondary"
                             onClick={() => removeUploadedUrl(m.studentId, u)}
                           >
-                            Remove
+                            Устгах
                           </button>
                         </div>
                       ))}
@@ -154,7 +194,7 @@ export const Evaluations: React.FC = () => {
                           className="evaluation-image-remove danger"
                           onClick={() => removeAllUploads(m.studentId)}
                         >
-                          Remove All
+                          Бүгдийг устгах
                         </button>
                       </div>
                     </div>
@@ -164,10 +204,44 @@ export const Evaluations: React.FC = () => {
             ))}
           </div>
 
-          <button type="submit">Submit Evaluation</button>
+          <button type="submit" disabled={submitting}>
+            {submitting ? 'Илгээж байна...' : 'Илгээх'}
+          </button>
         </form>
 
-        {result && <pre className="result">{JSON.stringify(result, null, 2)}</pre>}
+        {result && (
+          <div style={{ marginTop: 'var(--spacing-xl)' }}>
+            {result.error ? (
+              <div className="error" style={{ marginBottom: 'var(--spacing-md)' }}>
+                <strong>Error:</strong> {result.error}
+                {result.status && <div style={{ marginTop: 'var(--spacing-xs)', fontSize: '0.875rem', opacity: 0.8 }}>
+                  Status: {result.status}
+                </div>}
+                {result.details && (
+                  <details style={{ marginTop: 'var(--spacing-sm)' }}>
+                    <summary style={{ cursor: 'pointer', fontSize: '0.875rem' }}>Show details</summary>
+                    <pre className="result" style={{ marginTop: 'var(--spacing-sm)' }}>
+                      {JSON.stringify(result.details, null, 2)}
+                    </pre>
+                  </details>
+                )}
+              </div>
+            ) : (
+              <div style={{ 
+                padding: 'var(--spacing-md)', 
+                background: 'rgba(16, 185, 129, 0.1)', 
+                border: '1px solid rgba(16, 185, 129, 0.3)', 
+                borderRadius: 'var(--radius-md)',
+                color: 'var(--success)'
+              }}>
+                <strong>Success!</strong> Evaluation submitted successfully.
+                <pre className="result" style={{ marginTop: 'var(--spacing-md)' }}>
+                  {JSON.stringify(result, null, 2)}
+                </pre>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

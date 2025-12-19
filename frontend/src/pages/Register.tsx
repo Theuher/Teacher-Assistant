@@ -19,54 +19,54 @@ export const Register: React.FC = () => {
       await register({ email, password, firstName, lastName });
       nav('/login');
     } catch (err: any) {
-      setError(err?.response?.data?.message || 'Register failed');
+      setError(err?.response?.data?.message || 'Бүртгэл амжилтгүй');
     }
   };
 
   return (
     <div className="register-page">
       <div className="register-card">
-        <h3>Register</h3>
+        <h3>Бүртгүүлэх</h3>
         <form onSubmit={onSubmit} className="register-form">
           <div className="register-form-group">
-            <label>First name</label>
+            <label>Нэр</label>
             <input 
               value={firstName} 
               onChange={e => setFirstName(e.target.value)}
-              placeholder="Enter first name"
+              placeholder="Өөрийн нэр"
               required
             />
           </div>
           <div className="register-form-group">
-            <label>Last name</label>
+            <label>Овог</label>
             <input 
               value={lastName} 
               onChange={e => setLastName(e.target.value)}
-              placeholder="Enter last name"
+              placeholder="Овог"
               required
             />
           </div>
           <div className="register-form-group">
-            <label>Email</label>
+            <label>Е-Мейл</label>
             <input 
               type="email"
               value={email} 
               onChange={e => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder="teacher@gmail.com"
               required
             />
           </div>
           <div className="register-form-group">
-            <label>Password</label>
+            <label>Нууц үг</label>
             <input 
               type="password" 
               value={password} 
               onChange={e => setPassword(e.target.value)}
-              placeholder="Enter password"
+              placeholder="ууц үгээ оруулна уу"
               required
             />
           </div>
-          <button type="submit" className="register-button">Register</button>
+          <button type="submit" className="register-button">Бүртгүүлэх</button>
           {error && <div className="register-error">{error}</div>}
         </form>
       </div>

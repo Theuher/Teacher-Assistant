@@ -17,37 +17,37 @@ export const Login: React.FC = () => {
       await login(email, password);
       nav('/students');
     } catch (err: any) {
-      setError(err?.response?.data?.message || 'Login failed');
+      setError(err?.response?.data?.message || 'Нэвтрэлт амжилтгүй');
     }
   };
 
   return (
     <div className="login-page">
       <div className="login-card">
-        <h3>Login</h3>
+        <h3>Нэвтрэх</h3>
         <form onSubmit={onSubmit} className="login-form">
           <div className="login-form-group">
-            <label>Email</label>
+            <label>Е-Мейл</label>
             <input
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder="teacher@gmail.com"
               required
             />
           </div>
           <div className="login-form-group">
-            <label>Password</label>
+            <label>Нууц үг</label>
             <input
               type="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
-              placeholder="Enter password"
+              placeholder="Нууц үгээ оруулна уу"
               required
             />
           </div>
           <button type="submit" className="login-button">
-            Login
+            Нэвтрэх
           </button>
           {error && <div className="login-error">{error}</div>}
         </form>

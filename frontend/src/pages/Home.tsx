@@ -6,7 +6,7 @@ export const Home: React.FC = () => {
     <div className="page">
       <div className="glass-card center">
         <h2>Багшийн туслах</h2>
-        <p>Spring Boot микросервисүүд (Auth, Students, Files, Questions, Evaluation) -ийн хялбар фронтенд</p>
+        <p>Spring Boot микросервисүүдийн фронтенд</p>
         <p>нэвтрэх/бүртгүүлэх хэсэгт Бүртгүүлж ашиглана уу.</p>
       </div>
     </div>
