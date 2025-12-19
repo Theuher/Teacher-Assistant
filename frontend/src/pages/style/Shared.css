@@ -1,0 +1,268 @@
+/* ============================================
+   SHARED PAGE STYLES
+   ============================================ */
+
+.content-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.content-card {
+  width: 100%;
+  max-width: 1000px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+  animation: fadeIn 0.6s ease-out;
+}
+
+.content-card h3 {
+  margin-bottom: var(--spacing-xl);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 2rem;
+}
+
+.content-card h4 {
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+}
+
+/* ============================================
+   STUDENT ITEM STYLES
+   ============================================ */
+
+.student-item {
+  padding: var(--spacing-md);
+  background: var(--bg-glass);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all var(--transition-base);
+  animation: slideIn 0.3s ease-out;
+  margin-bottom: var(--spacing-sm);
+}
+
+.student-item:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--primary);
+  transform: translateX(4px);
+}
+
+.student-info {
+  flex: 1;
+  color: var(--text-secondary);
+}
+
+.student-info strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.student-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+/* ============================================
+   FILE UPLOAD STYLES
+   ============================================ */
+
+.file-upload-area {
+  padding: var(--spacing-lg);
+  background: var(--bg-glass);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.file-upload-area:hover {
+  border-color: var(--primary);
+  background: var(--bg-glass-hover);
+}
+
+.file-upload-area input[type="file"] {
+  margin: var(--spacing-md) 0;
+}
+
+/* ============================================
+   QUESTION ITEM STYLES
+   ============================================ */
+
+.question-item {
+  padding: var(--spacing-md);
+  background: var(--bg-glass);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-sm);
+  transition: all var(--transition-base);
+  animation: slideIn 0.3s ease-out;
+}
+
+.question-item:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--primary);
+  transform: translateX(4px);
+}
+
+.question-text {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.6;
+}
+
+.question-image-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--primary-light);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: all var(--transition-base);
+}
+
+.question-image-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* ============================================
+   EVALUATION STYLES
+   ============================================ */
+
+.evaluation-student {
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--bg-glass);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+}
+
+.evaluation-student:hover {
+  border-color: var(--primary);
+  background: var(--bg-glass-hover);
+}
+
+.evaluation-student-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.evaluation-student-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.evaluation-student-code {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-left: var(--spacing-sm);
+}
+
+.evaluation-upload-area {
+  margin-top: var(--spacing-md);
+}
+
+.evaluation-images {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.evaluation-image-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.evaluation-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-base);
+}
+
+.evaluation-image:hover {
+  transform: scale(1.05);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.evaluation-image-remove {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.75rem;
+}
+
+.evaluation-upload-status {
+  margin-top: var(--spacing-sm);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.evaluation-upload-status.uploading {
+  color: var(--info);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .content-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .content-card h3 {
+    font-size: 1.75rem;
+  }
+  
+  .student-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  
+  .student-actions {
+    width: 100%;
+  }
+  
+  .student-actions button {
+    flex: 1;
+  }
+  
+  .evaluation-student-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+  
+  .evaluation-images {
+    justify-content: center;
+  }
+}
+
